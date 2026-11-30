@@ -16,7 +16,7 @@
     "@giscus/react": "^3.1.0",
     "@nanostores/react": "^2.0.1",
     "@types/markdown-it": "^14.1.2",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/sanitize-html": "^2.16.2",
     "astro": "^7.4.13",
