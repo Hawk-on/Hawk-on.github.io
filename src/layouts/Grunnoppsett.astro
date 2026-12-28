@@ -4,6 +4,8 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
+import type { Sprak } from '../utils/i18n-blogg';
+import { erBloggSti } from '../utils/rutar';
 
 interface Props {
   tittel: string;
@@ -12,7 +14,7 @@ interface Props {
   bilete?: string;
   /** Adressa til same artikkelen på det andre språket, om han finst. */
   spraakUrl?: string;
-  sprak?: 'nn' | 'en';
+  sprak?: Sprak;
 }
 
 const {
@@ -25,11 +27,11 @@ const {
 } = Astro.props;
 
 const aktuellSti = Astro.url.pathname;
-const erBlogg = aktuellSti.startsWith('/blog') || aktuellSti.startsWith('/om');
+const erBlogg = erBloggSti(aktuellSti);
 
 const siteUrl = Astro.site ? Astro.site.toString() : 'https://hawk-on.github.io';
 const kanoniskUrl = new URL(aktuellSti, siteUrl).toString();
-const bileteUrl = new URL(bilete.startsWith('http') ? bilete : bilete, siteUrl).toString();
+const bileteUrl = new URL(bilete, siteUrl).toString();
 
 const fullTittel =
   tittel === 'Håkon Hole Lønning' ? tittel : `${tittel} — Håkon Hole Lønning`;

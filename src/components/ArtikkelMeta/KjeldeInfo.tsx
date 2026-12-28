@@ -1,13 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { bloggTekst, type Sprak } from '../../utils/i18n-blogg';
-
-/** Fargane høyrer til skalaen, ikkje til språket, og ligg difor att her. */
-const KVALITET_FARGE: Record<string, string> = {
-  A: '#10b981',
-  B: '#3b82f6',
-  C: '#f59e0b',
-  D: '#ef4444',
-};
+import { KVALITET_FARGE } from '../../utils/kjeldefargar';
 
 const KjeldeInfo: React.FC<{ sprak?: Sprak }> = ({ sprak = 'nn' }) => {
   const t = bloggTekst(sprak);

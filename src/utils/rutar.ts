@@ -7,3 +7,8 @@
  * konstanten i staden for BASE_URL, som no ville løysa seg til tom streng.
  */
 export const BLOGG_BASE = '/blog';
+
+/** Høyrer stien til bloggdelen? Avgjer navigasjon, logo, JSON-LD og Umami-ID. */
+export function erBloggSti(sti: string): boolean {
+  return sti.startsWith('/blog') || sti.startsWith('/om');
+}

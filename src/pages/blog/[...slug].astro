@@ -1,13 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Artikkel from '../../layouts/Artikkel.astro';
+import { hentAlleInnlegg } from '../../utils/innlegg';
+import { BLOGG_BASE } from '../../utils/rutar';
 import { reknaUtLesetid } from '../../utils/tekst';
 import { kanoniskeTaggar } from '../../utils/taggar';
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog', ({ data }) => {
-    return import.meta.env.DEV || !data.utkast;
-  });
+  const blogEntries = await hentAlleInnlegg();
   const etterSlug = new Map(blogEntries.map(e => [e.id, e]));
   return blogEntries.map(entry => {
     // Finn makkeren på det andre språket, om han finst.
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
     const makker = makkerId ? etterSlug.get(makkerId) : undefined;
     return {
       params: { slug: entry.id },
-      props: { entry, spraakUrl: makker ? `/blog/${makker.id}/` : undefined },
+      props: { entry, spraakUrl: makker ? `${BLOGG_BASE}/${makker.id}/` : undefined },
     };
   });
 }

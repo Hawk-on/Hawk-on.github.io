@@ -1,22 +1,13 @@
 ---
 import Grunnoppsett from '../layouts/Grunnoppsett.astro';
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import profilBilete from '../assets/me.jpg';
 import Kontakt from '../components/Kontakt/Kontakt';
 import BloggSveip from '../components/BloggSveip/BloggSveip';
 import { BLOGG_BASE } from '../utils/rutar';
+import { hentInnlegg } from '../utils/innlegg';
 
-const innlegg = await getCollection('blog', ({ data }) => {
-  return (import.meta.env.DEV || !data.utkast) && data.sprak !== 'en';
-});
-
-const sisteInnlegg = innlegg
-  .sort((a, b) => {
-    const datoA = a.data.oppdatertDato ?? a.data.publisertDato;
-    const datoB = b.data.oppdatertDato ?? b.data.publisertDato;
-    return datoB.valueOf() - datoA.valueOf();
-  })
+const sisteInnlegg = (await hentInnlegg())
   .slice(0, 3)
   .map(i => ({
     tittel: i.data.tittel,

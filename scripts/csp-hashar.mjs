@@ -8,7 +8,7 @@
  *
  * - **ClientRouter.** Ved navigering blir skripta frå målsida køyrde under
  *   CSP-en til sida du kom frå. Difor får alle sider det same settet med
- *   hashar, ikkje sine eigne. Sju hashar dekkjer heile nettstaden.
+ *   hashar, ikkje sine eigne. Nokre få hashar dekkjer heile nettstaden.
  * - **Shiki.** Syntaksfarginga brukar inline *stilar*, ikkje skript. Det er
  *   `style-src` som må halde på 'unsafe-inline'; `script-src` treng det ikkje.
  *

@@ -1,0 +1,31 @@
+---
+// Redirect-stubb for ei adresse som har flytta.
+//
+// GitHub Pages har ingen serverside-redirects, så dette må gjerast med
+// meta-refresh pluss ein canonical-peikar. Stubben brukar med vilje ikkje
+// Grunnoppsett: han skal ikkje ha statistikk, navigasjon eller CSP-meta.
+interface Props {
+  /** Stien sida har flytta til. */
+  mal: string;
+}
+
+const { mal } = Astro.props;
+const absolutt = new URL(mal, Astro.site).toString();
+---
+
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content={`0; url=${mal}`} />
+  <link rel="canonical" href={absolutt} />
+  <meta name="robots" content="noindex" />
+  <title>Flytta — Håkon Hole Lønning</title>
+</head>
+<body>
+  <p>Sida har flytta til <a href={mal}>{mal}</a>.</p>
+  <script is:inline define:vars={{ mal }}>
+    window.location.replace(mal);
+  </script>
+</body>
+</html>

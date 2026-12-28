@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Giscus from '@giscus/react';
+import { erMorktTema } from '../../utils/tema';
 
 interface Props {
   /** Stabil nøkkel for kommentartråden — artikkelens slug, ikkje URL-stien. */
@@ -22,11 +23,7 @@ const GiscusKommentarar: React.FC<Props> = ({ term }) => {
   const [theme, setTheme] = useState<keyof typeof TEMA>('light');
 
   useEffect(() => {
-    const getTheme = (): keyof typeof TEMA => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return currentTheme === 'dark' || (!currentTheme && prefersDark) ? 'dark' : 'light';
-    };
+    const getTheme = (): keyof typeof TEMA => (erMorktTema() ? 'dark' : 'light');
 
     setTheme(getTheme());
 

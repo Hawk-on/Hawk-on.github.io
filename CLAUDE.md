@@ -36,17 +36,25 @@ src/
 ├── pages/
 │   ├── index.astro            CV
 │   ├── om.astro               Om-side
+│   ├── personvern.astro       Personvernerklæring
 │   ├── 404.astro              Feilside
 │   ├── siste-innlegg.json.ts  JSON-endepunkt CV-en hentar siste innlegg frå
 │   ├── blog/
 │   │   ├── index.astro        Innleggslista
 │   │   ├── [...slug].astro    Artikkelruta. Rest-parameter, så `en/<slug>` fungerer
 │   │   ├── tag/[tag].astro    Tag-sider og redirect-stubbar for gamle rå-taggar
-│   │   └── rss.xml.ts         Feeden. Nynorsk; engelske artiklar er haldne utanfor
+│   │   └── rss.xml.ts         Rute til feeden i `utils/feed.ts`. Nynorsk; engelske artiklar er haldne utanfor
 │   └── Blog/                  Redirect-stubbar frå den gamle stien (stor B)
 ├── components/                Delte + seksjonsspesifikke islands
+│   ├── ArtikkelKort/          Kortet i alle artikkellister, og tag-lenkjene
+│   └── Omdirigering.astro     Redirect-stubben, brukt av `Blog/` og gamle taggar
+├── scripts/kjeldesystem.ts    Kjeldemerke og førehandsvising i artiklane
 ├── utils/
-│   ├── rutar.ts               BLOGG_BASE — bruk denne, ikkje BASE_URL
+│   ├── rutar.ts               BLOGG_BASE — bruk denne, ikkje BASE_URL. Òg erBloggSti
+│   ├── innlegg.ts             hentInnlegg: filter på utkast og språk, nyaste fyrst
+│   ├── feed.ts                RSS-feeden, delt av `/blog/` og `/Blog/`
+│   ├── tema.ts                erMorktTema
+│   ├── kjeldefargar.ts        Fargane på kvalitetsskalaen A–D
 │   ├── taggar.ts              Normalisering av taggar
 │   ├── tekst.ts               reknaUtLesetid
 │   └── dato.ts                formaterDato
@@ -77,7 +85,7 @@ Alle artiklar skal bruka den to-dimensjonale kjelde-matrisa.
 - **Kvalitet (A–D):** A: Institusjonell/Forskning, B: Kvalitetsmedia, C: OSINT/Teknisk, D: Ustadfesta/Lekkasje.
 - **Habilitet (1–3):** 1: Uavhengig, 2: Interessepart/Bias, 3: Partisisk/Statskontrollert.
 - **Markering:** `<span id="ref-N" data-kvalitet="X" data-habilitet="Y">XY</span>\[N\] Kjeldetekst...` nedst i artikkelen.
-- **Inline:** `[\[N\]](#ref-N)` plassert før punktum. `Artikkel.astro` injiserer fargekoda merke i køyretid frå `data-`-attributta, så denne ankerforma er berande.
+- **Inline:** `[\[N\]](#ref-N)` plassert før punktum. `src/scripts/kjeldesystem.ts` injiserer fargekoda merke i køyretid frå `data-`-attributta, så denne ankerforma er berande.
 
 ## Artikkelformat
 Blogginnlegga er feature-artiklar, ikkje notisar.
@@ -150,7 +158,9 @@ Ein vanleg `[slug]` matchar ikkje skråstreken i `en/<slug>`, og dei engelske
 artiklane ville berre forsvunne utan feilmelding.
 
 **Engelsk er halden utanfor dei norske flatene.** Innleggslista, tag-sidene,
-RSS-feeden og `/Blog/`-stubbane filtrerer på `data.sprak !== 'en'`. Elles ville kvar
+RSS-feeden og `/Blog/`-stubbane hentar innlegg med `hentInnlegg()` frå
+`src/utils/innlegg.ts`, som gjev nynorsk som standard. Bruk han i staden for
+`getCollection` direkte, elles må filteret hugsast på nytt. Utan det ville kvar
 artikkel stått to gonger i lista og i feeden. Sitemap har ikkje det filteret, og skal
 ikkje ha det: begge språkversjonane skal indekserast.
 
@@ -219,9 +229,9 @@ commit-SHA med versjonen i kommentar, og workflowen brukar `npm ci`.
 **Om SHA-pinninga.** Flyttbare taggar som `@v4` kan peike på ny kode utan at noko i
 repoet endrar seg. SHA-ane er dei `@v4`/`@v3` løyste til 14. september 2026.
 Oppgradering krev no ei medviten endring: hent ny SHA, og oppdater kommentaren.
-Merk at nyare majorversjonar finst (checkout v7, setup-node v7, configure-pages v6,
-upload-pages-artifact v5, deploy-pages v5). Pinninga låser med vilje det som alt var i
-bruk; majoroppgradering er ei eiga avgjerd.
+Dependabot har sidan løfta actions i workflowane til nyare majorversjonar.
+`setup-node` i `.github/actions/bygg` står att på v4; majoroppgradering der er ei eiga
+avgjerd.
 
 **Dependabot** (`.github/dependabot.yml`) held actions og npm-avhengnader oppdaterte,
 vekentleg, gruppert til få pull requests. Han oppdaterer SHA-pinningane og
@@ -241,7 +251,7 @@ har `pages: write` og `id-token: write`. Flytt dei ikkje attende til workflow-ni
 
 **CSP-hashar.** `scripts/csp-hashar.mjs` køyrer etter `astro build` og byter ut
 `'unsafe-inline'` i `script-src` med SHA-256-hashar av dei faktiske inline-skripta.
-Sju hashar dekkjer heile nettstaden.
+Nokre få hashar dekkjer heile nettstaden; talet står i byggjeloggen.
 
 - **Alle sider får same settet, ikkje sine eigne.** ClientRouter køyrer skripta frå
   målsida under CSP-en til sida du kom frå, så per-side-hashar ville brote navigering.
@@ -331,9 +341,19 @@ Skillen gjentek med vilje ikkje formatreglane i denne fila. Held du dei to i syn
 for hand, driv dei frå kvarandre, og den seinare vinn i stillheit. Det har skjedd
 tre gonger i dette repoet alt.
 
+## Typesjekk i bygget
+`npm run typesjekk` (`astro check`) køyrer i `npm run build`, rett etter
+artikkelkontrollen, og ein typefeil stoppar bygget. Oppsettet er `tsconfig.json`, som
+utvidar Astro sitt `strict`. TypeScript er halde på 6.x fordi `@astrojs/check` ikkje
+støttar 7 enno.
+
+`src/pages/blog/` og `src/pages/Blog/` skil seg berre på bokstavstorleik, og TypeScript
+nektar å importere mellom dei. Kode begge treng, må liggje utanfor `pages/`, slik feeden
+gjer.
+
 ## Artikkelkontroll i bygget
 `npm run sjekk` (`scripts/sjekk-artiklar.mjs`) kontrollerer artiklane mot husreglane.
-Steget køyrer fyrst i `npm run build`, og som eige steg i deploy-workflowen.
+Steget køyrer fyrst i `npm run build`, både lokalt og i workflowane.
 
 Kontrollerte reglar, kjelder: span utan `data-kvalitet`/`data-habilitet`, span utan
 synleg kode, synleg kode som ikkje svarar til attributta, kjelder som peikar på

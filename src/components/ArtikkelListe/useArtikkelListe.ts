@@ -1,15 +1,15 @@
 import { useState } from 'react';
 
-interface Innlegg {
+/** Det kortet og filteret treng. Heile innlegget skal ikkje serialiserast til islanden. */
+export interface ListeInnlegg {
   tittel: string;
-  dato: string;
-  ingress?: string;
-  tags: string[];
   slug: string;
   datoFormatert: string;
+  ingress: string;
+  tags: string[];
 }
 
-export const useArtikkelListe = (alleInnlegg: Innlegg[]) => {
+export const useArtikkelListe = (alleInnlegg: ListeInnlegg[]) => {
   const [aktivTag, setAktivTag] = useState('alle');
 
   const filtrerteInnlegg = aktivTag === 'alle' 
