@@ -1,7 +1,7 @@
 ---
 tittel: "What a halt on new data centres can and cannot do for control over data"
 publisertDato: 2026-11-27
-oppdatertDato: 2026-11-30
+oppdatertDato: 2026-12-28
 sprak: en
 omsetjing: datasenter-moratorium-og-kven-som-styrer-dataa
 ingress: "On 9 November, Norway's grid operator halted new capacity reservations for data centres, and the government plans a licensing regime. Around 90 per cent of the country's data centre capacity is foreign-owned, and neither measure changes that. The disclosure duty in the US CLOUD Act, moreover, applies to whoever controls the data, not whoever owns the building."
@@ -207,7 +207,7 @@ The power flowing into the halls is Norwegian. The data stored there are not nec
 
 ### Changelog
 
-**30 November 2026.** The article has been checked source by source after publication. These points have been corrected:
+**28 December 2026.** The article has been checked source by source after publication. These points have been corrected:
 
 - **The 2026 moratorium.** The date was given as 5 May, which is the date of the committee recommendation. The proposal fell on 21 May 2026 by 90 votes to 10. The vote has been added as a source.
 - **The Board of Technology.** The text said the Board reads the CLOUD Act the same way I do. The Board also sees US ownership of the facility as a possible risk. That is now stated, and my reading is marked as interpretation.

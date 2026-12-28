@@ -1,7 +1,7 @@
 ---
 tittel: "Kva ein stans i nye datasenter kan og ikkje kan gjera med kontrollen over data"
 publisertDato: 2026-11-27
-oppdatertDato: 2026-11-30
+oppdatertDato: 2026-12-28
 sprak: nn
 omsetjing: datasenter-moratorium-og-kven-som-styrer-dataa
 ingress: "Statnett stansa 9. november nye reservasjonar av nettkapasitet til datasenter, og regjeringa vil innføre konsesjon. Om lag 90 prosent av kapasiteten er eigd frå utlandet, og ingen av grepa endrar det. Utleveringsplikta i CLOUD Act gjeld dessutan den som har kontroll over dataa, ikkje den som eig bygget."
@@ -207,7 +207,7 @@ Straumen som går inn i hallane, er norsk. Dataa som ligg der, er det ikkje nød
 
 ### Endringslogg
 
-**30. november 2026.** Artikkelen er gjennomgått kjelde for kjelde etter publisering. Desse punkta er retta:
+**28. desember 2026.** Artikkelen er gjennomgått kjelde for kjelde etter publisering. Desse punkta er retta:
 
 - **Moratoriet i 2026.** Datoen stod som 5. mai, som er datoen for innstillinga. Forslaget fall 21. mai 2026 med 90 mot 10 røyster. Voteringa er lagd til som kjelde.
 - **Teknologirådet.** Teksten sa at rådet les CLOUD Act på same måte som eg. Rådet ser òg amerikansk eigarskap til anlegget som ein mogleg risiko. Det står no, og lesnaden min er merkt som tolking.
