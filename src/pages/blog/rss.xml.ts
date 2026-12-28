@@ -4,7 +4,10 @@ import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 import sanitizeHtml from 'sanitize-html';
 import MarkdownIt from 'markdown-it';
-const parser = new MarkdownIt();
+
+// `html: true` fordi kjeldelista er skriven med <span>-element. Utan det vart
+// dei escapa og viste som kode i feedlesaren. sanitizeHtml reinskar etterpå.
+const parser = new MarkdownIt({ html: true });
 
 export async function GET(context: APIContext) {
   const base = BLOGG_BASE;

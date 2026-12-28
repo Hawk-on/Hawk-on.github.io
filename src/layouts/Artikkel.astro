@@ -9,6 +9,7 @@ import LeseProgresjon from '../components/LeseProgresjon/LeseProgresjon';
 import KjeldeInfo from '../components/ArtikkelMeta/KjeldeInfo';
 import { getCollection } from 'astro:content';
 import { bloggTekst } from '../utils/i18n-blogg';
+import { kanoniskeTaggar } from '../utils/taggar';
 
 interface Props {
   spraakUrl?: string;
@@ -48,7 +49,9 @@ const alleInnlegg = await getCollection('blog', ({ data }) => {
 
 const relaterteInnlegg = alleInnlegg
   .map(innlegg => {
-    const fellesTags = innlegg.data.tags.filter(t => tags.includes(t)).length;
+    // `tags` er alt normaliserte av ruta. Dei andre må òg vere det, elles
+    // treffer aldri rå-taggen `AI` den kanoniske `ai`.
+    const fellesTags = kanoniskeTaggar(innlegg.data.tags).filter(tag => tags.includes(tag)).length;
     return { ...innlegg, fellesTags };
   })
   .filter(innlegg => innlegg.fellesTags > 0)
