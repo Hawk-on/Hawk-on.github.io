@@ -1,18 +1,7 @@
-import { getCollection } from 'astro:content';
+import { hentInnlegg } from '../utils/innlegg';
 
 export async function GET() {
-  // Endepunktet matar «Siste frå bloggen» på CV-en, som er nynorsk. Utan
-  // språkfilteret ville ein omsett artikkel teke to av dei tre plassane.
-  const innlegg = await getCollection('blog', ({ data }) => {
-    return !data.utkast && data.sprak !== 'en';
-  });
-
-  const sorterteInnlegg = innlegg
-    .sort((a, b) => {
-      const datoA = a.data.oppdatertDato ?? a.data.publisertDato;
-      const datoB = b.data.oppdatertDato ?? b.data.publisertDato;
-      return datoB.valueOf() - datoA.valueOf();
-    })
+  const sorterteInnlegg = (await hentInnlegg())
     .slice(0, 3)
     .map(i => ({
       tittel: i.data.tittel,

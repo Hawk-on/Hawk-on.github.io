@@ -20,8 +20,9 @@ Dokumentasjonen (README.md, CLAUDE.md, gemini.md) skal alltid oppdaterast ved te
 ## Kome i gang
 ```bash
 npm install
-npm run build    # sjekk artiklane, astro build, CSP-hashar, pagefind
+npm run build    # sjekk artiklane, typesjekk, astro build, CSP-hashar, pagefind
 npm run sjekk    # berre artikkelkontrollen
+npm run typesjekk   # berre typesjekken (astro check)
 npm run kjelder -- <slug>   # nummerer kjeldene om, i begge språka
 ```
 
@@ -33,6 +34,7 @@ Statiske filer ligg i `public/`. Lokale bygg skal vere identiske med CI.
 - `src/layouts/Grunnoppsett.astro`: Delt skal for heile nettstaden. Vel Umami-ID og JSON-LD etter rute.
 - `src/pages/blog/`: Bloggen. `src/pages/Blog/` er redirect-stubbar frå den gamle stien.
 - `src/utils/rutar.ts`: `BLOGG_BASE`. Bruk denne, ikkje `BASE_URL`, som er tom streng etter samanslåinga.
+- `src/utils/innlegg.ts`: `hentInnlegg()`. Bruk denne til å hente artiklar, ikkje `getCollection` direkte.
 - `src/stores/spraakStore.ts`: Felles tilstand for språkval på CV-delen.
 - `src/components/BloggSveip/`: Viser siste innlegg på CV-en (mottek bygd liste frå `index.astro`, med `/siste-innlegg.json` som reserve).
 - `src/components/Kontakt/`: Antispam-verna kontaktinformasjon.

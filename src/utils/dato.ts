@@ -1,3 +1,5 @@
+import type { Sprak } from './i18n-blogg';
+
 /**
  * Datoen fylgjer sidespråket, ikkje nettstaden.
  *
@@ -8,7 +10,7 @@
 export function formaterDato(
   dato: string | Date | undefined,
   format: 'lang' | 'kort' = 'kort',
-  sprak: 'nn' | 'en' = 'nn',
+  sprak: Sprak = 'nn',
 ): string {
   if (!dato) return '';
 

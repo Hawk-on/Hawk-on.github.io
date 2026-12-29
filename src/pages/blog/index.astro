@@ -1,38 +1,22 @@
 ---
-import { BLOGG_BASE } from '../../utils/rutar';
-import { getCollection } from 'astro:content';
 import Grunnoppsett from '../../layouts/Grunnoppsett.astro';
 import { formaterDato } from '../../utils/dato';
-import { reknaUtLesetid, genererUtdrag } from '../../utils/tekst';
+import { hentInnlegg } from '../../utils/innlegg';
 import { kanoniskeTaggar } from '../../utils/taggar';
 import ArtikkelListe from '../../components/ArtikkelListe/ArtikkelListe';
 import Sok from '../../components/Sok/Sok';
 
-const base = BLOGG_BASE;
-const innlegg = await getCollection('blog', ({ data }) => {
-  return (import.meta.env.DEV || !data.utkast) && data.sprak !== 'en';
-});
-
-const sortertInnleggData = innlegg
-  .sort((a, b) => {
-    const datoA = a.data.oppdatertDato ?? a.data.publisertDato;
-    const datoB = b.data.oppdatertDato ?? b.data.publisertDato;
-    return datoB.valueOf() - datoA.valueOf();
-  })
-  .map(i => ({
-    tittel: i.data.tittel,
-    dato: i.data.publisertDato,
-    oppdatertDato: i.data.oppdatertDato,
-    ingress: i.data.ingress || genererUtdrag(i.body || ''),
-    lesetid: reknaUtLesetid(i.body ?? ''),
-    tags: kanoniskeTaggar(i.data.tags),
-    slug: i.id,
-    datoFormatert: formaterDato(i.data.publisertDato)
-  }));
+const innleggsliste = (await hentInnlegg()).map(i => ({
+  tittel: i.data.tittel,
+  slug: i.id,
+  datoFormatert: formaterDato(i.data.publisertDato),
+  ingress: i.data.ingress,
+  tags: kanoniskeTaggar(i.data.tags),
+}));
 
 const tagFrekvens = new Map<string, number>();
-sortertInnleggData.forEach(i =>
-  i.tags.forEach((t: string) =>
+innleggsliste.forEach(i =>
+  i.tags.forEach(t =>
     tagFrekvens.set(t, (tagFrekvens.get(t) ?? 0) + 1)
   )
 );
@@ -59,9 +43,8 @@ const sorterteTags = [...tagFrekvens.entries()]
 
     <ArtikkelListe 
       client:load 
-      alleInnlegg={sortertInnleggData} 
+      alleInnlegg={innleggsliste} 
       sorterteTags={sorterteTags} 
-      base={base} 
     />
 
   </div>

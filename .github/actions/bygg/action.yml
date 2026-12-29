@@ -23,8 +23,8 @@ runs:
     - run: npm ci
       shell: bash
 
-    # `npm run build` køyrer sjølv `npm run sjekk` fyrst, og deretter
-    # astro build, csp-hashar.mjs og pagefind. Eitt steg, éi kjede, same
+    # `npm run build` køyrer sjølv `npm run sjekk` og `npm run typesjekk`
+    # fyrst, og deretter astro build, csp-hashar.mjs og pagefind. Eitt steg, éi kjede, same
     # åtferd lokalt som i CI.
     - run: npm run build
       shell: bash

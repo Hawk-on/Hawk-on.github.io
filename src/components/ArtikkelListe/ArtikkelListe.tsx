@@ -1,24 +1,15 @@
 import React from 'react';
-import { useArtikkelListe } from './useArtikkelListe';
+import { useArtikkelListe, type ListeInnlegg } from './useArtikkelListe';
+import ArtikkelKort from '../ArtikkelKort/ArtikkelKort';
 import './ArtikkelListe.css';
 import { visTag } from '../../utils/taggar';
 
-interface Innlegg {
-  tittel: string;
-  dato: string;
-  ingress?: string;
-  tags: string[];
-  slug: string;
-  datoFormatert: string;
-}
-
 interface ArtikkelListeProps {
-  alleInnlegg: Innlegg[];
+  alleInnlegg: ListeInnlegg[];
   sorterteTags: string[];
-  base: string;
 }
 
-const ArtikkelListe: React.FC<ArtikkelListeProps> = ({ alleInnlegg, sorterteTags, base }) => {
+const ArtikkelListe: React.FC<ArtikkelListeProps> = ({ alleInnlegg, sorterteTags }) => {
   const { aktivTag, setAktivTag, filtrerteInnlegg, totalt, synlege } = useArtikkelListe(alleInnlegg);
 
   return (
@@ -48,32 +39,7 @@ const ArtikkelListe: React.FC<ArtikkelListeProps> = ({ alleInnlegg, sorterteTags
       <section>
         <p className="seksjon-tittel">Alle innlegg</p>
         <ul className="artikkel-liste">
-          {filtrerteInnlegg.map(innlegg => (
-            <li key={innlegg.slug} className="artikkel-kort">
-              <div className="artikkel-kort__dato">{innlegg.datoFormatert}</div>
-              <div>
-                <h2 className="artikkel-kort__tittel">
-                  <a href={`${base}/${innlegg.slug}/`}>{innlegg.tittel}</a>
-                </h2>
-                {innlegg.ingress && <p className="artikkel-kort__ingress">{innlegg.ingress}</p>}
-                {innlegg.tags.length > 0 && (
-                  <div className="artikkel-kort__tags">
-                    {innlegg.tags.map(tag => (
-                      <a 
-                        key={tag} 
-                        href={`${base}/tag/${tag}/`} 
-                        className="tag" 
-                        data-umami-event="tagg-klikk" 
-                        data-umami-event-tag={tag}
-                      >
-                        {visTag(tag)}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
+          {filtrerteInnlegg.map(innlegg => <ArtikkelKort key={innlegg.slug} {...innlegg} />)}
         </ul>
       </section>
     </>

@@ -6,4 +6,4 @@
  * abonnentar held fram med å få innlegg utan å måtte gjere noko, medan
  * lenkjene inni feeden peikar til dei nye /blog/-adressene.
  */
-export { GET } from '../blog/rss.xml';
+export { GET } from '../../utils/feed';

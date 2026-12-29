@@ -4,9 +4,10 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run sjekk && astro build && node scripts/csp-hashar.mjs && pagefind --site dist",
+    "build": "npm run sjekk && npm run typesjekk && astro build && node scripts/csp-hashar.mjs && pagefind --site dist",
     "preview": "astro preview",
     "sjekk": "node scripts/sjekk-artiklar.mjs",
+    "typesjekk": "astro check",
     "kjelder": "node scripts/kjelder.mjs"
   },
   "dependencies": {
@@ -26,5 +27,9 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

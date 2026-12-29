@@ -319,18 +319,6 @@ html[data-theme="dark"] .tema-bryter__mane { display: inline; }
 }
 
 /* Hamburgarmeny */
-.meny-bryter__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
-  margin: -1px;
-}
-
 .meny-bryter {
   display: none;
   cursor: pointer;
@@ -732,8 +720,6 @@ section:not(:last-of-type) {
   overflow: hidden;
 }
 
-.print-tekst { display: none; }
-
 /* ==============================
    Fade-in animasjon
    ============================== */
@@ -848,7 +834,6 @@ section:not(:last-of-type) {
   .nettstad-footer,
   .cv-hero__knappar,
   .meny-bryter,
-  .meny-bryter__input,
   .hopp-til-innhald {
     display: none !important;
   }
@@ -1295,12 +1280,6 @@ hr {
   transform: scale(1.1);
   opacity: 1;
 }
-
-/* Fargar basert på kvalitet-attributt */
-.kjelde-badge[data-kvalitet="A"] { background-color: #10b981 !important; }
-.kjelde-badge[data-kvalitet="B"] { background-color: #3b82f6 !important; }
-.kjelde-badge[data-kvalitet="C"] { background-color: #f59e0b !important; }
-.kjelde-badge[data-kvalitet="D"] { background-color: #ef4444 !important; }
 
 .kjelde-badge--habilitet {
   border-radius: 2px !important;

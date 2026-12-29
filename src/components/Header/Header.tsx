@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { spraakStore, toggleSpraak } from '../../stores/spraakStore';
-import { bloggTekst } from '../../utils/i18n-blogg';
+import { bloggTekst, type Sprak } from '../../utils/i18n-blogg';
+import { erBloggSti } from '../../utils/rutar';
+import { erMorktTema } from '../../utils/tema';
 
 interface HeaderProps {
   /** Astro.url.pathname — avgjer kva navigasjon som vert vist. */
@@ -9,7 +11,7 @@ interface HeaderProps {
   /** Adressa til same artikkelen på det andre språket. Berre sett når makkeren finst. */
   spraakUrl?: string;
   /** Språket på sida ein står på no. */
-  sprak?: 'nn' | 'en';
+  sprak?: Sprak;
 }
 
 const Header: React.FC<HeaderProps> = ({ aktuellSti = '/', spraakUrl, sprak = 'nn' }) => {
@@ -23,24 +25,19 @@ const Header: React.FC<HeaderProps> = ({ aktuellSti = '/', spraakUrl, sprak = 'n
 
   useEffect(() => {
     setMounted(true);
-    const theme = document.documentElement.getAttribute('data-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setIsDark(theme === 'dark' || (!theme && prefersDark));
+    setIsDark(erMorktTema());
   }, []);
 
   // Ikkje vis noko som avvik frå server-HTML før me er "mounted" på klienten
   const visSpraak = mounted ? aktivSpraak : 'no';
 
   // CV-en ligg på rota og har ankernavigasjon; alt under /blog/ og /om/ har bloggnavigasjon
-  const erBlogg = aktuellSti.startsWith('/blog') || aktuellSti.startsWith('/om');
+  const erBlogg = erBloggSti(aktuellSti);
 
   const toggleTheme = () => {
-    const html = document.documentElement;
-    const current = html.getAttribute('data-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const next = current === 'dark' || (!current && prefersDark) ? 'light' : 'dark';
+    const next = erMorktTema() ? 'light' : 'dark';
 
-    html.setAttribute('data-theme', next);
+    document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     setIsDark(next === 'dark');
 
