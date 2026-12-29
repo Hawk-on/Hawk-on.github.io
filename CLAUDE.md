@@ -154,6 +154,10 @@ RSS-feeden og `/Blog/`-stubbane filtrerer på `data.sprak !== 'en'`. Elles ville
 artikkel stått to gonger i lista og i feeden. Sitemap har ikkje det filteret, og skal
 ikkje ha det: begge språkversjonane skal indekserast.
 
+**Sitemapen held redirect-stubbane utanfor.** `astro.config.mjs` filtrerer bort alt under
+`/Blog/` og tag-adresser som ikkje er sin eigen kanoniske slug. Dei er `noindex`, og
+utgjorde 165 av 294 adresser før filteret kom.
+
 **Grensesnittet fylgjer artikkelspråket.** `src/utils/i18n-blogg.ts` held
 tekstane for menyen, artikkelmetaen, innhaldstabellen, lesebjelken,
 kjeldekritikk-dialogen og botnteksten. `formaterDato` tek språket som tredje
