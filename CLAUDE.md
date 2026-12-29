@@ -195,7 +195,7 @@ Dei står der for å halde dei to filene like, ikkje fordi dei har ein verknad.
 - **Bokmålssnik:** Unngå `første` (→ `fyrste`), `blei` (→ `vart`), `noen` (→ `nokon`).
 - **Schema:** Bruk `publisertDato` og `oppdatertDato` (valfri) i frontmatter. For
   omsetjingar kjem `sprak` og `omsetjing` i tillegg; sjå «Tospråklege artiklar».
-- **Lesetid skal ikkje setjast for hand.** `reknaUtLesetid` i `src/utils/tekst.ts` reknar henne ut ved bygging, og feltet finst ikkje lenger i schemaet. Kjeldelista vert halden utanfor rekninga.
+- **Lesetid skal ikkje setjast for hand.** `reknaUtLesetid` i `src/utils/tekst.ts` reknar henne ut ved bygging, og feltet finst ikkje lenger i schemaet. Kjeldelista og `### Endringslogg` vert haldne utanfor rekninga. Lista blir funnen ved «## Kjelder»/«## Sources» eller, i tre eldre artiklar utan slik overskrift, ved den fyrste `<span id="ref-`. Farten er 200 ord i minuttet.
 - **Filnamn:** små bokstavar, bindestrek, `ø→o`, `å→a`, `æ→e`. Under ~55 teikn.
 
 ## Tankestrek
